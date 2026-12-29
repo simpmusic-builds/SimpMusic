@@ -1,6 +1,6 @@
 [versions]
 # App version
-version-name = "2.9.0-yassound.1"
+version-name = "2.9.1"
 version-code = "67"
 
 android = "9.5.3"
