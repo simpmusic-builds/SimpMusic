@@ -171,7 +171,7 @@ fun NowPlayingContentYassound(
                 onValueChangeFinished = { actions.onSliderChangeFinished() },
                 valueRange = 0f..100f,
                 colors =
-                    SliderDefaults.colors(
+                    SliderDefaults.colors().copy(
                         thumbColor = Color.White,
                         activeTrackColor = YassoundPalette.Orange,
                         inactiveTrackColor = YassoundPalette.Track,

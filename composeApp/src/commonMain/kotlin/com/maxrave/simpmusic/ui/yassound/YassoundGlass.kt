@@ -29,7 +29,6 @@ fun Modifier.yassoundGlass(
         .shadow(
             elevation = 22.dp,
             shape = RoundedCornerShape(radius),
-            clip = false,
             ambientColor = Color.Black,
             spotColor = Color.Black,
         ).clip(RoundedCornerShape(radius))
