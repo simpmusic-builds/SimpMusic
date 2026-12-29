@@ -184,9 +184,9 @@ object YassoundCalendar {
         val tzHours = timezoneSeconds / 3600.0
         val noon = 12.0 + tzHours - longitude / 15.0 - equation
 
-        val fajrAngle = hourAngle(19.5, latitude, declination)
-        val riseAngle = hourAngle(0.833, latitude, declination)
-        val ishaAngle = hourAngle(17.5, latitude, declination)
+        val fajrAngle = hourAngle(-19.5, latitude, declination)
+        val riseAngle = hourAngle(-0.833, latitude, declination)
+        val ishaAngle = hourAngle(-17.5, latitude, declination)
         val asrAltitude = atan(1.0 / (1.0 + tan(abs(latitude - declination) * DEG))) / DEG
         val asrAngle = hourAngle(asrAltitude, latitude, declination)
 
