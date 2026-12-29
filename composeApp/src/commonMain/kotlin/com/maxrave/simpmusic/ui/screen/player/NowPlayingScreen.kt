@@ -115,6 +115,7 @@ import com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentAppleMusi
 import com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentSoundCloud
 import com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentM3Expressive
 import com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentSpotify
+import com.maxrave.simpmusic.ui.yassound.NowPlayingContentYassound
 import com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentState
 import com.maxrave.simpmusic.ui.screen.player.content.PlayerBackdropColor
 import com.maxrave.simpmusic.ui.screen.player.content.fullscreenCanvas
@@ -1029,8 +1030,10 @@ fun NowPlayingScreenContent(
                 actions = actions,
             )
 
+        // Yassound takes the default style: the sleeve card, the play control on the artwork and
+        // the queue underneath. The other three styles stay selectable in Settings.
         else ->
-            NowPlayingContentSpotify(
+            NowPlayingContentYassound(
                 state = state,
                 actions = actions,
             )
