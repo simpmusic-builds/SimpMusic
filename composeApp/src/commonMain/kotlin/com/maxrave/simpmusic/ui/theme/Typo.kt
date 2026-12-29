@@ -44,7 +44,6 @@ import simpmusic.composeapp.generated.resources.poppins_medium
 
 /** The app's text font: the device's own with "Use system font" on ([LocalSystemFont]), Poppins otherwise. */
 @Composable
-@Composable
 fun fontFamily(): FontFamily = if (LocalSystemFont.current) FontFamily.Default else yassoundFontFamily()
 
 /** Poppins whatever the setting says, for designs drawn in it, such as the listening receipt. */
