@@ -39,19 +39,19 @@ object YassoundPalette {
 
 /** One radius family, as the design set it: bars, cards, covers, pills. */
 object YassoundShape {
-    val BarRadius = 24.dp
-    val CardRadius = 22.dp
-    val ArtworkRadius = 26.dp
-    val CoverRadius = 12.dp
+    val BarRadius = 16.dp
+    val CardRadius = 18.dp
+    val ArtworkRadius = 18.dp
+    val CoverRadius = 10.dp
 }
 
 /** The specimen's sizes, at phone density (design pixels / 2). */
 object YassoundType {
-    val PageTitle = 32
-    val SectionTitle = 20
-    val RowTitle = 15
-    val Meta = 12f
-    val TabLabel = 12f
+    val PageTitle = 27
+    val SectionTitle = 18
+    val RowTitle = 13
+    val Meta = 11f
+    val TabLabel = 10f
 }
 
 /**

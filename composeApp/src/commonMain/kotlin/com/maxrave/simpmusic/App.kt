@@ -651,7 +651,7 @@ fun App(
                             modifier =
                                 Modifier
                                     .windowInsetsPadding(WindowInsets.navigationBars)
-                                    .padding(bottom = 24.dp),
+                                    .padding(bottom = 8.dp),
                         ) {
                             AnimatedVisibility(
                                 isShowMiniPlayer,
@@ -668,7 +668,7 @@ fun App(
                                             isShowNowPlaylistScreen = true
                                         },
                                     )
-                                    Spacer(Modifier.height(12.dp))
+                                    Spacer(Modifier.height(8.dp))
                                 }
                             }
                             YassoundBottomBar(navController = navController)

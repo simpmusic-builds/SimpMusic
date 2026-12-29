@@ -78,9 +78,9 @@ fun YassoundYouTubeScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =
                     PaddingValues(
-                        start = 16.dp,
-                        end = 16.dp,
-                        top = 14.dp,
+                        start = 20.dp,
+                        end = 20.dp,
+                        top = 12.dp,
                         bottom = contentPadding.calculateBottomPadding() + 16.dp,
                     ),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -163,9 +163,9 @@ fun YassoundPodcastScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =
                     PaddingValues(
-                        start = 16.dp,
-                        end = 16.dp,
-                        top = 14.dp,
+                        start = 20.dp,
+                        end = 20.dp,
+                        top = 12.dp,
                         bottom = contentPadding.calculateBottomPadding() + 16.dp,
                     ),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -288,7 +288,7 @@ private fun VideoRow(
             Text(
                 text = content.artists?.joinToString(", ") { it.name }.orEmpty(),
                 color = YassoundPalette.TextSecondary,
-                fontSize = 11.5f.sp,
+                fontSize = 10.5f.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

@@ -105,9 +105,9 @@ fun YassoundMusicScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =
                     PaddingValues(
-                        start = 16.dp,
-                        end = 16.dp,
-                        top = 14.dp,
+                        start = 20.dp,
+                        end = 20.dp,
+                        top = 12.dp,
                         bottom = contentPadding.calculateBottomPadding() + 16.dp,
                     ),
             ) {
@@ -219,8 +219,8 @@ fun YassoundMusicScreen(
                                     Box(
                                         modifier =
                                             Modifier
-                                                .size(52.dp)
-                                                .clip(RoundedCornerShape(26.dp))
+                                                .size(48.dp)
+                                                .clip(RoundedCornerShape(24.dp))
                                                 .background(YassoundPalette.Cover),
                                     ) {
                                         AsyncImage(
@@ -259,7 +259,7 @@ fun YassoundMusicScreen(
                                     Box(
                                         modifier =
                                             Modifier
-                                                .size(52.dp)
+                                                .size(48.dp)
                                                 .clip(RoundedCornerShape(YassoundShape.CoverRadius))
                                                 .background(YassoundPalette.Cover),
                                     ) {
@@ -283,7 +283,7 @@ fun YassoundMusicScreen(
                                         Text(
                                             text = "Playlist",
                                             color = YassoundPalette.TextSecondary,
-                                            fontSize = 11.5f.sp,
+                                            fontSize = 10.5f.sp,
                                         )
                                     }
                                 }
@@ -326,10 +326,10 @@ private fun YassoundFilterRow(
         Box(
             modifier =
                 Modifier
-                    .offset(x = thumbX, y = 8.dp)
+                    .offset(x = thumbX, y = 6.dp)
                     .width(thumbW)
-                    .height(38.dp)
-                    .background(YassoundPalette.OrangeSoft, RoundedCornerShape(19.dp)),
+                    .height(32.dp)
+                    .background(YassoundPalette.OrangeSoft, RoundedCornerShape(16.dp)),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             filters.forEachIndexed { index, label ->
@@ -341,19 +341,19 @@ private fun YassoundFilterRow(
                                 with(density) {
                                     bounds[index] = coords.positionInParent().x.toDp() to coords.size.width.toDp()
                                 }
-                            }.height(46.dp)
-                            .padding(top = 8.dp)
+                            }.height(38.dp)
+                            .padding(top = 6.dp)
                             .background(
                                 if (isSelected) androidx.compose.ui.graphics.Color.Transparent else YassoundPalette.Chip,
-                                RoundedCornerShape(19.dp),
+                                RoundedCornerShape(16.dp),
                             ).clickable { onSelect(index) }
-                            .padding(horizontal = 16.dp),
+                            .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = label,
                         color = if (isSelected) YassoundPalette.Orange else YassoundPalette.TextSecondary,
-                        fontSize = 14.sp,
+                        fontSize = 13.sp,
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                     )
                 }
@@ -374,7 +374,7 @@ private fun RecentCover(
                 Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f)
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(YassoundPalette.Cover),
         ) {
             AsyncImage(
@@ -388,7 +388,7 @@ private fun RecentCover(
         Text(
             text = content.title,
             color = YassoundPalette.TextPrimary,
-            fontSize = 14.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -396,7 +396,7 @@ private fun RecentCover(
         Text(
             text = content.artists?.joinToString(", ") { it.name }.orEmpty(),
             color = YassoundPalette.TextSecondary,
-            fontSize = 11.5f.sp,
+            fontSize = 10.5f.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -415,7 +415,7 @@ private fun AlbumTile(
                 Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f)
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(YassoundPalette.Cover),
         ) {
             AsyncImage(
@@ -429,7 +429,7 @@ private fun AlbumTile(
         Text(
             text = content.title,
             color = YassoundPalette.TextPrimary,
-            fontSize = 14.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -437,7 +437,7 @@ private fun AlbumTile(
         Text(
             text = content.artists?.joinToString(", ") { it.name }.orEmpty(),
             color = YassoundPalette.TextSecondary,
-            fontSize = 11.5f.sp,
+            fontSize = 10.5f.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -450,7 +450,7 @@ private fun SongRow(
     onClick: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -480,7 +480,7 @@ private fun SongRow(
             Text(
                 text = content.artists?.joinToString(", ") { it.name }.orEmpty(),
                 color = YassoundPalette.TextSecondary,
-                fontSize = 11.5f.sp,
+                fontSize = 10.5f.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -490,7 +490,7 @@ private fun SongRow(
             Text(
                 text = yassoundClock(seconds),
                 color = YassoundPalette.TextTertiary,
-                fontSize = 12.sp,
+                fontSize = 10.5f.sp,
             )
         }
     }

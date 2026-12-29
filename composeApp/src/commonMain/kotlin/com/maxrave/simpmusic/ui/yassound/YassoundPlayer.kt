@@ -116,7 +116,7 @@ fun NowPlayingContentYassound(
                     Text(
                         text = screen.nowPlayingTitle,
                         color = YassoundPalette.TextPrimary,
-                        fontSize = 20.sp,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = (-0.4).sp,
                         maxLines = 1,
@@ -125,7 +125,7 @@ fun NowPlayingContentYassound(
                     Text(
                         text = screen.artistName,
                         color = YassoundPalette.TextSecondary,
-                        fontSize = 12.5f.sp,
+                        fontSize = 11.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -134,8 +134,8 @@ fun NowPlayingContentYassound(
                 Box(
                     modifier =
                         Modifier
-                            .size(40.dp)
-                            .background(YassoundPalette.OrangeSoft, RoundedCornerShape(12.dp))
+                            .size(34.dp)
+                            .background(YassoundPalette.OrangeSoft, RoundedCornerShape(10.dp))
                             .clickable { actions.onAddToYouTubeLiked() },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -143,14 +143,14 @@ fun NowPlayingContentYassound(
                         imageVector = if (state.likeStatus) SimpIcons.Favorite else SimpIcons.FavoriteBorder,
                         contentDescription = "Like",
                         tint = YassoundPalette.Orange,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(17.dp),
                     )
                 }
             }
 
             Spacer(Modifier.height(16.dp))
             // One fixed slot: the line changes inside it, the layout never moves.
-            Box(modifier = Modifier.fillMaxWidth().height(44.dp)) {
+            Box(modifier = Modifier.fillMaxWidth().height(40.dp)) {
                 Text(
                     text = currentLine.ifEmpty { "No lyrics for this song" },
                     color =
@@ -159,7 +159,7 @@ fun NowPlayingContentYassound(
                         } else {
                             YassoundPalette.TextPrimary.copy(alpha = 0.86f)
                         },
-                    fontSize = 15.sp,
+                    fontSize = 13.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -182,13 +182,13 @@ fun NowPlayingContentYassound(
                 Text(
                     text = yassoundClock(state.timelineState.current),
                     color = YassoundPalette.TextSecondary,
-                    fontSize = 11.sp,
+                    fontSize = 9.5f.sp,
                 )
                 Spacer(Modifier.weight(1f))
                 Text(
                     text = yassoundClock(state.timelineState.total),
                     color = YassoundPalette.TextSecondary,
-                    fontSize = 11.sp,
+                    fontSize = 9.5f.sp,
                 )
             }
 
@@ -206,10 +206,10 @@ fun NowPlayingContentYassound(
                         imageVector = SimpIcons.SkipPrevious,
                         contentDescription = "Previous",
                         tint = YassoundPalette.TextPrimary,
-                        modifier = Modifier.size(26.dp),
+                        modifier = Modifier.size(22.dp),
                     )
                 }
-                Spacer(Modifier.width(34.dp))
+                Spacer(Modifier.width(28.dp))
                 Box(
                     modifier = Modifier.size(64.dp).clickable { actions.onUIEvent(UIEvent.PlayPause) },
                     contentAlignment = Alignment.Center,
@@ -218,7 +218,7 @@ fun NowPlayingContentYassound(
                         imageVector = if (playing) SimpIcons.Pause else SimpIcons.PlayArrow,
                         contentDescription = if (playing) "Pause" else "Play",
                         tint = YassoundPalette.Orange,
-                        modifier = Modifier.size(46.dp),
+                        modifier = Modifier.size(34.dp),
                     )
                 }
                 Spacer(Modifier.width(34.dp))
@@ -230,7 +230,7 @@ fun NowPlayingContentYassound(
                         imageVector = SimpIcons.SkipNext,
                         contentDescription = "Next",
                         tint = YassoundPalette.TextPrimary,
-                        modifier = Modifier.size(26.dp),
+                        modifier = Modifier.size(22.dp),
                     )
                 }
             }
@@ -280,12 +280,12 @@ private fun RoundGlassButton(
     Box(
         modifier =
             Modifier
-                .size(42.dp)
+                .size(34.dp)
                 .background(YassoundPalette.Chip, CircleShape)
                 .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = label, tint = YassoundPalette.TextPrimary, modifier = Modifier.size(20.dp))
+        Icon(icon, contentDescription = label, tint = YassoundPalette.TextPrimary, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -297,16 +297,16 @@ private fun GlassPill(
     Box(
         modifier =
             Modifier
-                .height(42.dp)
-                .background(YassoundPalette.Chip, RoundedCornerShape(21.dp))
+                .height(34.dp)
+                .background(YassoundPalette.Chip, RoundedCornerShape(17.dp))
                 .clickable(onClick = onClick)
-                .padding(horizontal = 20.dp),
+                .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
             color = YassoundPalette.TextPrimary,
-            fontSize = 14.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
         )
     }
@@ -324,7 +324,7 @@ private fun QueueRow(
         Box(
             modifier =
                 Modifier
-                    .size(44.dp)
+                    .size(42.dp)
                     .clip(RoundedCornerShape(YassoundShape.CoverRadius))
                     .background(YassoundPalette.Cover),
         ) {
@@ -348,7 +348,7 @@ private fun QueueRow(
             Text(
                 text = track.artists?.joinToString(", ") { it.name }.orEmpty(),
                 color = YassoundPalette.TextSecondary,
-                fontSize = 11.5f.sp,
+                fontSize = 10.5f.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -358,7 +358,7 @@ private fun QueueRow(
             Text(
                 text = duration,
                 color = YassoundPalette.TextTertiary,
-                fontSize = 12.sp,
+                fontSize = 10.5f.sp,
             )
         }
     }

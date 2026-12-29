@@ -118,10 +118,10 @@ fun YassoundTopBar(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(start = 12.dp, end = 12.dp, top = topInset)
-                .height(78.dp)
+                .padding(start = 8.dp, end = 8.dp, top = topInset)
+                .height(44.dp)
                 .yassoundGlass(YassoundShape.BarRadius)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AnimatedVisibility(
@@ -133,16 +133,16 @@ fun YassoundTopBar(
                 Text(
                     text = "Yass",
                     color = YassoundPalette.TextPrimary,
-                    fontSize = 27.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.6).sp,
+                    letterSpacing = (-0.2).sp,
                 )
                 Text(
                     text = "ound",
                     color = YassoundPalette.Orange,
-                    fontSize = 27.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.6).sp,
+                    letterSpacing = (-0.2).sp,
                 )
             }
         }
@@ -156,7 +156,7 @@ fun YassoundTopBar(
                     imageVector = SimpIcons.Search,
                     contentDescription = null,
                     tint = YassoundPalette.TextSecondary,
-                    modifier = Modifier.size(21.dp),
+                    modifier = Modifier.size(15.dp),
                 )
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f)) {
@@ -164,7 +164,7 @@ fun YassoundTopBar(
                         Text(
                             text = "Songs, artists, albums",
                             color = YassoundPalette.TextTertiary,
-                            fontSize = 16.sp,
+                            fontSize = 13.sp,
                         )
                     }
                     BasicTextField(
@@ -174,7 +174,7 @@ fun YassoundTopBar(
                         textStyle =
                             androidx.compose.ui.text.TextStyle(
                                 color = YassoundPalette.TextPrimary,
-                                fontSize = 16.sp,
+                                fontSize = 13.sp,
                             ),
                         cursorBrush = SolidColor(YassoundPalette.Orange),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -192,7 +192,7 @@ fun YassoundTopBar(
                 Box(
                     modifier =
                         Modifier
-                            .size(40.dp)
+                            .size(30.dp)
                             .background(YassoundPalette.Chip, CircleShape)
                             .clickable {
                                 expanded = false
@@ -204,7 +204,7 @@ fun YassoundTopBar(
                         imageVector = SimpIcons.Close,
                         contentDescription = "Close search",
                         tint = YassoundPalette.TextPrimary,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(14.dp),
                     )
                 }
             }
@@ -225,14 +225,15 @@ private fun YassoundHeaderButton(
     tint: Color = YassoundPalette.TextPrimary,
 ) {
     Box(
-        modifier =
-            Modifier
-                .size(40.dp)
-                .background(YassoundPalette.Chip, CircleShape)
-                .clickable(onClick = onClick),
+        modifier = Modifier.size(48.dp).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(21.dp))
+        Box(
+            modifier = Modifier.size(30.dp).background(YassoundPalette.Chip, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
+        }
     }
 }
 
@@ -252,9 +253,9 @@ fun YassoundMiniPlayer(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp)
-                .height(64.dp)
-                .yassoundGlass(32.dp)
+                .padding(horizontal = 8.dp)
+                .height(56.dp)
+                .yassoundGlass(28.dp)
                 .clickable(onClick = onClick)
                 .padding(start = 8.dp, end = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -262,7 +263,7 @@ fun YassoundMiniPlayer(
         Box(
             modifier =
                 Modifier
-                    .size(46.dp)
+                    .size(52.dp)
                     .clip(RoundedCornerShape(YassoundShape.CoverRadius))
                     .background(YassoundPalette.Cover),
         ) {
@@ -278,7 +279,7 @@ fun YassoundMiniPlayer(
             Text(
                 text = data?.nowPlayingTitle.orEmpty(),
                 color = YassoundPalette.TextPrimary,
-                fontSize = 14.sp,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -286,32 +287,32 @@ fun YassoundMiniPlayer(
             Text(
                 text = data?.artistName.orEmpty(),
                 color = YassoundPalette.TextSecondary,
-                fontSize = 11.5f.sp,
+                fontSize = 10.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         Spacer(Modifier.width(8.dp))
         Box(
-            modifier = Modifier.size(40.dp).clickable(onClick = onPlayPause),
+            modifier = Modifier.size(48.dp).clickable(onClick = onPlayPause),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = if (isPlaying) SimpIcons.Pause else SimpIcons.PlayArrow,
                 contentDescription = if (isPlaying) "Pause" else "Play",
                 tint = YassoundPalette.Orange,
-                modifier = Modifier.size(32.dp),
+                modifier = Modifier.size(26.dp),
             )
         }
         Box(
-            modifier = Modifier.size(40.dp).clickable(onClick = onNext),
+            modifier = Modifier.size(48.dp).clickable(onClick = onNext),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = SimpIcons.SkipNext,
                 contentDescription = "Next",
                 tint = YassoundPalette.TextPrimary,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(20.dp),
             )
         }
     }
@@ -334,8 +335,8 @@ fun YassoundBottomBar(navController: NavController) {
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp)
-                .height(78.dp)
+                .padding(horizontal = 8.dp)
+                .height(56.dp)
                 .yassoundGlass(YassoundShape.BarRadius),
     ) {
         val cellWidth = maxWidth / yassoundTabs.size
@@ -351,8 +352,8 @@ fun YassoundBottomBar(navController: NavController) {
                     .offset(x = thumbOffset)
                     .width(thumbWidth)
                     .fillMaxHeight()
-                    .padding(vertical = 8.dp)
-                    .background(YassoundPalette.OrangeSoft, RoundedCornerShape(18.dp)),
+                    .padding(vertical = 6.dp)
+                    .background(YassoundPalette.OrangeSoft, RoundedCornerShape(12.dp)),
         )
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             yassoundTabs.forEachIndexed { index, tab ->
@@ -378,13 +379,13 @@ fun YassoundBottomBar(navController: NavController) {
                         imageVector = tab.icon,
                         contentDescription = tab.label,
                         tint = if (selected) YassoundPalette.Orange else YassoundPalette.TextSecondary,
-                        modifier = Modifier.size(26.dp),
+                        modifier = Modifier.size(19.dp),
                     )
-                    Spacer(Modifier.height(3.dp))
+                    Spacer(Modifier.height(2.dp))
                     Text(
                         text = tab.label,
                         color = if (selected) YassoundPalette.Orange else YassoundPalette.TextSecondary,
-                        fontSize = 12.sp,
+                        fontSize = 10.sp,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                     )
                 }
