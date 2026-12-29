@@ -65,7 +65,7 @@ fun NowPlayingContentYassound(
     val screen = state.screenData
     val playing = state.controllerState.isPlaying
     val currentLine =
-        screen.lyricsData?.lyrics?.lyrics?.lines
+        screen.lyricsData?.lyrics?.lines
             ?.getOrNull(state.currentLyricLineIndex)
             ?.words
             ?.trim()
