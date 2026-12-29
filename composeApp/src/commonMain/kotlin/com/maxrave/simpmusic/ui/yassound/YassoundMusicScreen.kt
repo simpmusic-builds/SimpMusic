@@ -339,7 +339,7 @@ private fun YassoundFilterRow(
                         Modifier
                             .onGloballyPositioned { coords ->
                                 with(density) {
-                                    bounds[index] = coords.positionInParent().x.toDp() to coords.size.width.toDp()
+                                    bounds.put(index, coords.positionInParent().x.toDp() to coords.size.width.toDp())
                                 }
                             }.height(38.dp)
                             .padding(top = 6.dp)
