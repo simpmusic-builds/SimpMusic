@@ -5,8 +5,9 @@
 
 package com.maxrave.simpmusic.ui.yassound
 
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -31,8 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -40,11 +39,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -75,7 +71,7 @@ fun YassoundMusicScreen(
 ) {
     val home by viewModel.homeItemList.collectAsStateWithLifecycle()
     val loading by viewModel.loading.collectAsStateWithLifecycle()
-    var filter by rememberSaveable { mutableIntStateOf(0) }
+    var filter by rememberSaveable { mutableStateOf(0) }
 
     LaunchedEffect(Unit) {
         if (home.isEmpty()) viewModel.getHomeItemList()
@@ -303,50 +299,33 @@ private fun play(
     content.playEndpoint?.let { viewModel.playFromEndpoint(it, content.title) }
 }
 
-/** The filter row: the selected chip sits under one thumb that slides and settles on a spring. */
+/** The filter row: the selected chip carries the orange glass itself, so nothing has to be measured. */
 @Composable
 private fun YassoundFilterRow(
     filters: List<String>,
     selected: Int,
     onSelect: (Int) -> Unit,
 ) {
-    val density = LocalDensity.current
-    val bounds = remember { mutableStateMapOf<Int, Pair<Dp, Dp>>() }
-    val thumbX by animateDpAsState(
-        targetValue = bounds[selected]?.first ?: 0.dp,
-        animationSpec = spring(dampingRatio = 0.86f, stiffness = 320f),
-        label = "yassound-chip-x",
-    )
-    val thumbW by animateDpAsState(
-        targetValue = bounds[selected]?.second ?: 0.dp,
-        animationSpec = spring(dampingRatio = 0.86f, stiffness = 320f),
-        label = "yassound-chip-w",
-    )
-    Box {
-        Box(
-            modifier =
-                Modifier
-                    .offset(x = thumbX, y = 6.dp)
-                    .width(thumbW)
-                    .height(32.dp)
-                    .background(YassoundPalette.OrangeSoft, RoundedCornerShape(16.dp)),
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            filters.forEachIndexed { index, label ->
-                val isSelected = index == selected
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        filters.forEachIndexed { index, label ->
+            val isSelected = index == selected
+            val background by animateColorAsState(
+                targetValue = if (isSelected) YassoundPalette.OrangeSoft else YassoundPalette.Chip,
+                animationSpec = tween(160, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)),
+                label = "yassound-chip",
+            )
+            Box(
+                modifier =
+                    Modifier
+                        .height(48.dp)
+                        .clickable { onSelect(index) },
+                contentAlignment = Alignment.Center,
+            ) {
                 Box(
                     modifier =
                         Modifier
-                            .onGloballyPositioned { coords ->
-                                with(density) {
-                                    bounds.put(index, coords.positionInParent().x.toDp() to coords.size.width.toDp())
-                                }
-                            }.height(38.dp)
-                            .padding(top = 6.dp)
-                            .background(
-                                if (isSelected) androidx.compose.ui.graphics.Color.Transparent else YassoundPalette.Chip,
-                                RoundedCornerShape(16.dp),
-                            ).clickable { onSelect(index) }
+                            .height(32.dp)
+                            .background(background, RoundedCornerShape(16.dp))
                             .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) {
