@@ -301,6 +301,9 @@ class SharedViewModel(
     val showNotificationPermissionDialog: StateFlow<Boolean> = _showNotificationPermissionDialog
 
     private val _isOfficialBuild = MutableStateFlow(true)
+
+    /** SHA-256 of the Yassound keystore's certificate: builds it signed are ours, not a re-sign. */
+    private val YASSOUND_CERT_SHA256 = "9B0C1152475160A98C5F939D1D40DF03E5D3FD7BAD68B573B09A7D97792C257C"
     val isOfficialBuild: StateFlow<Boolean> = _isOfficialBuild
 
     // One-shot: the Desktop capsule asks the Now Playing panel, which hosts the page, to open
@@ -1830,6 +1833,9 @@ class SharedViewModel(
         packageName: String,
         signingCerts: List<String>,
     ) {
+        // Yassound is a modified build signed with its own keystore, so the F-Droid certificate
+        // check below would mark it unofficial and hide the whole app behind the warning screen.
+        if (signingCerts.any { it.equals(YASSOUND_CERT_SHA256, ignoreCase = true) }) return
         if (packageName !in Config.OFFICIAL_PACKAGE_NAMES) {
             _isOfficialBuild.value = false
             return

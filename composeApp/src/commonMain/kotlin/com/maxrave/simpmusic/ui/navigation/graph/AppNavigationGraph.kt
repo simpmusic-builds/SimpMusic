@@ -40,7 +40,9 @@ import androidx.navigation.compose.composable
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.getPlatform
 import com.maxrave.simpmusic.ui.navigation.destination.home.AnalyticsDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.FunDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.ReligionDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
 import com.maxrave.simpmusic.ui.theme.ForceDarkContent
 import com.maxrave.simpmusic.ui.navigation.destination.library.LibraryDestination
@@ -48,6 +50,8 @@ import com.maxrave.simpmusic.ui.navigation.destination.library.MixForYouDestinat
 import com.maxrave.simpmusic.ui.navigation.destination.player.FullscreenDestination
 import com.maxrave.simpmusic.ui.navigation.destination.search.SearchDestination
 import com.maxrave.simpmusic.ui.screen.home.HomeScreen
+import com.maxrave.simpmusic.ui.yassound.YassoundComingSoonScreen
+import com.maxrave.simpmusic.ui.yassound.YassoundHomeScreen
 import com.maxrave.simpmusic.ui.screen.home.analytics.AnalyticsScreen
 import com.maxrave.simpmusic.ui.screen.home.wrapped.WrappedScreen
 import com.maxrave.simpmusic.ui.screen.library.LibraryScreen
@@ -100,9 +104,18 @@ fun AppNavigationGraph(
     ) {
         // Bottom bar destinations
         screen<HomeDestination> {
-            HomeScreen(
-                onScrolling = onScrolling,
-                navController = navController,
+            YassoundHomeScreen(navController = navController)
+        }
+        screen<ReligionDestination> {
+            YassoundComingSoonScreen(
+                title = "الدين",
+                body = "المصحف والأذكار والحديث في التحديث اللي بعده.",
+            )
+        }
+        screen<FunDestination> {
+            YassoundComingSoonScreen(
+                title = "الترفيه",
+                body = "يوتيوب والراديو في التحديث اللي بعده.",
             )
         }
         screen<SearchDestination> {

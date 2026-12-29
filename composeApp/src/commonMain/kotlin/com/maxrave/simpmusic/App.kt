@@ -638,27 +638,20 @@ fun App(
                         enter = fadeIn() + slideInHorizontally(),
                         exit = fadeOut(),
                     ) {
-                        // On phones both materials go through the folding bar, which draws the mini player
-                        // itself. Desktop has no folding bar, glass or not: it keeps the always-open flat bar
-                        // under its own mini player.
-                        val useFoldingBar = getPlatform() == Platform.Android || getPlatform() == Platform.iOS
+                        // Yassound: the phone bar is the app's own four-tab capsule, with the
+                        // mini player drawn above it as on Desktop.
                         Column {
                             AnimatedVisibility(
-                                isShowMiniPlayer && !useFoldingBar,
+                                isShowMiniPlayer,
                                 enter = fadeIn() + slideInHorizontally(),
                                 exit = fadeOut(),
                             ) {
                                 MiniPlayer(
                                     Modifier
-                                        // 56dp card + the 4dp gap below.
                                         .height(60.dp)
                                         .fillMaxWidth()
-                                        .padding(
-                                            // The bottom bar's own 16dp, so both edges line up.
-                                            horizontal = 16.dp,
-                                        ).padding(
-                                            bottom = 4.dp,
-                                        ),
+                                        .padding(horizontal = 16.dp)
+                                        .padding(bottom = 4.dp),
                                     backdrop = backdrop,
                                     navController = navController,
                                     onClick = {
@@ -670,28 +663,7 @@ fun App(
                                     },
                                 )
                             }
-                            if (useFoldingBar) {
-                                LiquidGlassAppBottomNavigationBar(
-                                    navController = navController,
-                                    backdrop = backdrop,
-                                    viewModel = viewModel,
-                                    onOpenNowPlaying = { isShowNowPlaylistScreen = true },
-                                    isScrolledToTop = isScrolledToTop,
-                                    showAnalyticsTab = showAnalyticsTab,
-                                    showMixForYouTab = showMixForYouTab,
-                                    liquidGlass = isLiquidGlassEnabled == TRUE,
-                                ) { klass ->
-                                    viewModel.reloadDestination(klass)
-                                }
-                            } else {
-                                AppBottomNavigationBar(
-                                    navController = navController,
-                                    showAnalyticsTab = showAnalyticsTab,
-                                    showMixForYouTab = showMixForYouTab,
-                                ) { klass ->
-                                    viewModel.reloadDestination(klass)
-                                }
-                            }
+                            YassoundBottomBar(navController = navController)
                         }
                     }
                 }
