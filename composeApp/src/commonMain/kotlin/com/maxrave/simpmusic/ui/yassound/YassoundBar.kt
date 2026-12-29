@@ -76,7 +76,7 @@ import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.icon.SkipNext
 import com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination
 import com.maxrave.simpmusic.ui.navigation.destination.library.LibraryDestination
-import com.maxrave.simpmusic.viewModel.NowPlayingScreenData
+import com.maxrave.domain.data.model.browse.album.Track
 
 /** The four tabs, in the order the design fixes them. */
 private data class YassoundTab(
@@ -243,7 +243,7 @@ private fun YassoundHeaderButton(
  */
 @Composable
 fun YassoundMiniPlayer(
-    data: NowPlayingScreenData?,
+    track: Track?,
     isPlaying: Boolean,
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
@@ -268,7 +268,7 @@ fun YassoundMiniPlayer(
                     .background(YassoundPalette.Cover),
         ) {
             AsyncImage(
-                model = data?.thumbnailURL,
+                model = track?.thumbnails?.lastOrNull()?.url,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxWidth().fillMaxHeight(),
@@ -277,7 +277,7 @@ fun YassoundMiniPlayer(
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = data?.nowPlayingTitle.orEmpty(),
+                text = track?.title.orEmpty(),
                 color = YassoundPalette.TextPrimary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -285,7 +285,7 @@ fun YassoundMiniPlayer(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = data?.artistName.orEmpty(),
+                text = track?.artists?.joinToString(", ") { it.name }.orEmpty(),
                 color = YassoundPalette.TextSecondary,
                 fontSize = 10.sp,
                 maxLines = 1,

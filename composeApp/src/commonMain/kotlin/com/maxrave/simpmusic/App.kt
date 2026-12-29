@@ -660,7 +660,7 @@ fun App(
                             ) {
                                 Column {
                                     YassoundMiniPlayer(
-                                        data = nowPlayingData,
+                                        track = nowPlayingData?.track,
                                         isPlaying = yassoundControllerState.isPlaying,
                                         onPlayPause = { viewModel.onUIEvent(UIEvent.PlayPause) },
                                         onNext = { viewModel.onUIEvent(UIEvent.Next) },
