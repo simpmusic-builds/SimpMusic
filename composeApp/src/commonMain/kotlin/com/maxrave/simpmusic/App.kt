@@ -33,6 +33,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -119,6 +122,7 @@ import com.maxrave.simpmusic.ui.navigation.destination.home.NotificationDestinat
 import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
 import com.maxrave.simpmusic.ui.navigation.destination.library.LibraryDestination
 import com.maxrave.simpmusic.ui.yassound.YassoundBottomBar
+import com.maxrave.simpmusic.ui.yassound.YassoundMiniPlayer
 import com.maxrave.simpmusic.ui.navigation.destination.library.LibraryDynamicPlaylistDestination
 import com.maxrave.simpmusic.ui.navigation.destination.library.MixForYouDestination
 import com.maxrave.simpmusic.ui.navigation.destination.list.AlbumDestination
@@ -152,6 +156,7 @@ import com.maxrave.simpmusic.utils.isAppLinkAvailable
 import com.maxrave.simpmusic.utils.libraryTabOf
 import com.maxrave.simpmusic.utils.normalizedRoomCode
 import com.maxrave.simpmusic.viewModel.SharedViewModel
+import com.maxrave.simpmusic.viewModel.UIEvent
 import com.mikepenz.markdown.m3.Markdown
 import com.mikepenz.markdown.m3.markdownTypography
 import dev.chrisbanes.haze.hazeSource
@@ -206,6 +211,7 @@ fun App(
 
     val sleepTimerState by viewModel.sleepTimerState.collectAsStateWithLifecycle()
     val nowPlayingData by viewModel.nowPlayingState.collectAsStateWithLifecycle()
+    val yassoundControllerState by viewModel.controllerState.collectAsStateWithLifecycle()
     val updateData by viewModel.updateResponse.collectAsStateWithLifecycle()
     val intent by viewModel.intent.collectAsStateWithLifecycle()
     val showNotificationPermissionDialog by viewModel.showNotificationPermissionDialog.collectAsStateWithLifecycle()
@@ -641,28 +647,29 @@ fun App(
                     ) {
                         // Yassound: the phone bar is the app's own four-tab capsule, with the
                         // mini player drawn above it as on Desktop.
-                        Column {
+                        Column(
+                            modifier =
+                                Modifier
+                                    .windowInsetsPadding(WindowInsets.navigationBars)
+                                    .padding(bottom = 24.dp),
+                        ) {
                             AnimatedVisibility(
                                 isShowMiniPlayer,
                                 enter = fadeIn() + slideInHorizontally(),
                                 exit = fadeOut(),
                             ) {
-                                MiniPlayer(
-                                    Modifier
-                                        .height(60.dp)
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp)
-                                        .padding(bottom = 4.dp),
-                                    backdrop = backdrop,
-                                    navController = navController,
-                                    onClick = {
-                                        isShowNowPlaylistScreen = true
-                                    },
-                                    onClose = {
-                                        viewModel.stopPlayer()
-                                        viewModel.isServiceRunning = false
-                                    },
-                                )
+                                Column {
+                                    YassoundMiniPlayer(
+                                        data = nowPlayingData,
+                                        isPlaying = yassoundControllerState.isPlaying,
+                                        onPlayPause = { viewModel.onUIEvent(UIEvent.PlayPause) },
+                                        onNext = { viewModel.onUIEvent(UIEvent.Next) },
+                                        onClick = {
+                                            isShowNowPlaylistScreen = true
+                                        },
+                                    )
+                                    Spacer(Modifier.height(12.dp))
+                                }
                             }
                             YassoundBottomBar(navController = navController)
                         }

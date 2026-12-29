@@ -23,6 +23,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import com.maxrave.simpmusic.ui.yassound.yassoundFontFamily
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -43,7 +44,8 @@ import simpmusic.composeapp.generated.resources.poppins_medium
 
 /** The app's text font: the device's own with "Use system font" on ([LocalSystemFont]), Poppins otherwise. */
 @Composable
-fun fontFamily(): FontFamily = if (LocalSystemFont.current) FontFamily.Default else poppinsFontFamily()
+@Composable
+fun fontFamily(): FontFamily = if (LocalSystemFont.current) FontFamily.Default else yassoundFontFamily()
 
 /** Poppins whatever the setting says, for designs drawn in it, such as the listening receipt. */
 @Composable

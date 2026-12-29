@@ -167,15 +167,17 @@ fun AppTheme(
     // Light pins the neutrals to a neutral-grey ramp (the seed otherwise tints them warm/cream);
     // dark keeps the generated neutrals as they are.
     val colorScheme =
-        wallpaperScheme
-            ?: rememberDynamicColorScheme(
-                seedColor = seedColor,
-                isDark = isDark,
-                // AMOLED theme: MaterialKolor pins background/surface to #000 and onBackground/onSurface to #FFF.
-                isAmoled = isAmoled,
-                style = PaletteStyle.TonalSpot,
-                modifyColorScheme = { cs -> if (isDark) cs else cs.withNeutralLightSurfaces() },
-            )
+        (
+            wallpaperScheme
+                ?: rememberDynamicColorScheme(
+                    seedColor = seedColor,
+                    isDark = isDark,
+                    // AMOLED theme: MaterialKolor pins background/surface to #000 and onBackground/onSurface to #FFF.
+                    isAmoled = isAmoled,
+                    style = PaletteStyle.TonalSpot,
+                    modifyColorScheme = { cs -> if (isDark) cs else cs.withNeutralLightSurfaces() },
+                )
+        ).yassoundAccent()
     // Immersive screens stay dark even at light theme (see [ForceDarkContent]). Resolve their scheme
     // once here instead of letting every such subtree build a palette of its own.
     val forcedDarkScheme =
@@ -186,7 +188,7 @@ fun AppTheme(
                 seedColor = seedColor,
                 isDark = true,
                 style = PaletteStyle.TonalSpot,
-            )
+            ).yassoundAccent()
         }
     SystemBarAppearanceEffect(isDark)
     // Provided outside the theme: typo() below reads them while building the theme's typography.
@@ -327,3 +329,19 @@ fun isDarkTheme(themeMode: String): Boolean =
         DataStoreManager.THEME_MODE_AMOLED -> true
         else -> true
     }
+
+/**
+ * Yassound keeps one orange, exactly. MaterialKolor's tonal palette renders the seed as a pale
+ * peach, so the accent roles are pinned to the palette's own orange instead.
+ */
+private fun ColorScheme.yassoundAccent(): ColorScheme =
+    copy(
+        primary = com.maxrave.simpmusic.ui.yassound.YassoundPalette.Orange,
+        onPrimary = com.maxrave.simpmusic.ui.yassound.YassoundPalette.OnOrange,
+        primaryContainer = com.maxrave.simpmusic.ui.yassound.YassoundPalette.Orange,
+        onPrimaryContainer = com.maxrave.simpmusic.ui.yassound.YassoundPalette.OnOrange,
+        secondary = com.maxrave.simpmusic.ui.yassound.YassoundPalette.Orange,
+        onSecondary = com.maxrave.simpmusic.ui.yassound.YassoundPalette.OnOrange,
+        tertiary = com.maxrave.simpmusic.ui.yassound.YassoundPalette.Orange,
+        onTertiary = com.maxrave.simpmusic.ui.yassound.YassoundPalette.OnOrange,
+    )
