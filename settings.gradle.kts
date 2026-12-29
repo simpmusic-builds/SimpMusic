@@ -21,9 +21,10 @@ dependencyResolutionManagement {
     }
 }
 
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
+// The foojay toolchain resolver is not used here: every JDK this build needs is set up by the
+// workflow (actions/setup-java, JDK 21) and the only jvmToolchain(21) requests are in the desktop
+// modules, which the Android build never configures. Resolving it from the plugin portal made the
+// whole build fail whenever that portal did not answer, so it is gone.
 
 // Core modules live in the `core` git submodule INSIDE this repo.
 // We intentionally resolve ONLY the in-repo submodule and no longer probe a
